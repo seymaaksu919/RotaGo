@@ -1,4 +1,4 @@
-# TravelMatch AI – Personalized Travel & Route Recommendation System
+# RotaGo – Personalized Travel & Route Recommendation System
 
 ## About the Project
 
