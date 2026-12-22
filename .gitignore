@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Local datasets; keep only directory markers in Git
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/istanbul_gezi_ve_mekan_veri_seti*.csv
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
