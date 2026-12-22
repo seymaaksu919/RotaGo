@@ -51,8 +51,6 @@ Boş klasörlerde henüz uygulama kodu bulunmaması bilinçli bir tercihtir; iht
 
 Veri dosyalarını GitHub'a göndermeyin. Kaynak, lisans ve son kontrol bilgilerini veriyle birlikte takip edin. OpenStreetMap verisi kullanılırsa atıf ve ODbL koşullarına uyulmalıdır: <https://www.openstreetmap.org/copyright>.
 
-`osm_pilot.py` yalnızca tek mekân için hazırlanmış bir bağlantı denemesidir; toplu veya periyodik sorgu aracı değildir. Güncel kaynak kullanım koşulları izlenmelidir.
-
 ## Git iş akışı
 
 Yeni bir iş için `feat/data-analysis` gibi açıklayıcı bir feature branch açın. Commit başlıklarında Conventional Commits önekleri kullanın: `feat:`, `fix:`, `docs:`, `chore:`, `test:` veya `refactor:`.
