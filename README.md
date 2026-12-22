@@ -1,80 +1,58 @@
-# RotaGo – Personalized Travel & Route Recommendation System
+# RotaGo
 
-## About the Project
+RotaGo, İstanbul'da yaşayan veya şehri ziyaret eden kişilerin ilgi alanlarına ve tercihlerine göre gezi noktaları keşfetmesine yardımcı olmayı amaçlayan bir projedir.
 
-TravelMatch AI is a web-based travel recommendation project that aims to help users discover places and plan personalized trips based on their preferences.
+## Proje durumu
 
-The system is planned to recommend places according to user interests, budget, trip duration, and location. The initial version will focus on Istanbul, with the possibility of expanding to other cities in the future.
+Proje şu anda veri analizi ve veri hazırlama aşamasındadır. Henüz web uygulaması, API, veritabanı bağlantısı, harita arayüzü veya öneri modeli uygulanmamıştır.
 
-**Project Status:** Planning and Research Phase
+Mevcut yerel veri dosyaları 470 mekân ve İstanbul'un yedi ilçesini kapsamaktadır. Veri dosyaları kaynak/lisans koşulları ve değişikliklerin yanlışlıkla yayımlanmaması için Git'e eklenmez.
 
-## Project Goals
+## Geliştirme ortamı
 
-- Recommend places based on user preferences.
-- Help users discover museums, historical sites, parks, cafes, and other attractions.
-- Create personalized travel routes.
-- Display recommended places on an interactive map.
-- Provide a simple and user-friendly interface.
+- Python 3.11 veya üzeri
+- Pandas
 
-## Planned Technologies
+Windows'ta sanal ortam oluşturup bağımlılıkları kurmak için:
 
-| Technology | Purpose |
-|---|---|
-| HTML, CSS, JavaScript | Frontend development |
-| Python | Backend and data processing |
-| Flask | Web application backend |
-| Pandas, NumPy | Data processing and analysis |
-| Scikit-learn | Machine Learning and recommendation methods |
-| MySQL | Database management |
-| Leaflet | Interactive maps and location display |
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-## Planned Machine Learning Methods
+Veri analizi betiği:
 
-The project will explore different machine learning methods for personalized recommendations.
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+python .\eksik_veri_analizi.py
+```
 
-- **Content-Based Recommendation:** To suggest places based on user interests and place characteristics.
-- **K-Means:** To explore grouping places with similar features.
-- **KNN:** To investigate finding similar places.
-- **Decision Tree and Linear Regression:** Their potential use will be evaluated depending on the available data and project requirements.
+Betiğin kullandığı CSV dosyaları `data/raw/` ve `data/processed/` altında yerel olarak bulunmalıdır. Betik analiz sonuçlarını terminale yazdırır; CSV dosyalarını güncellemez.
 
-The final methods will be selected during development based on the dataset and system needs.
+## Klasör yapısı
 
-## Data Sources
+```text
+data/
+  raw/          Değiştirilmemiş kaynak veri (yerel, Git dışında)
+  processed/    Analiz/temizleme için çalışma kopyaları (yerel, Git dışında)
+notebooks/      Keşifsel analiz not defterleri
+src/
+  domain/       İş alanı kavramları ve kuralları
+  application/  Uygulama senaryoları
+  infrastructure/ Dosya, veri kaynağı ve dış servis adaptörleri
+  api/          İleride eklenecek HTTP/API katmanı
+tests/          Otomatik testler
+```
 
-Potential data sources are being investigated for building the Istanbul places dataset:
+Boş klasörlerde henüz uygulama kodu bulunmaması bilinçli bir tercihtir; ihtiyaç doğdukça aşamalı olarak geliştirilecektir. Mevcut analiz betikleri şimdilik proje kökünde tutulmuştur.
 
-- [OpenStreetMap](https://www.openstreetmap.org/)
-- [Wikidata](https://www.wikidata.org/)
-- [Yelp Open Dataset](https://www.yelp.com/dataset)
+## Veri ve kaynak kullanımı
 
-The planned dataset may include information such as:
+Veri dosyalarını GitHub'a göndermeyin. Kaynak, lisans ve son kontrol bilgilerini veriyle birlikte takip edin. OpenStreetMap verisi kullanılırsa atıf ve ODbL koşullarına uyulmalıdır: <https://www.openstreetmap.org/copyright>.
 
-- Place name
-- District
-- Category
-- Location coordinates
-- Budget level
-- Estimated visit duration
-- Interests and activities
+`osm_pilot.py` yalnızca tek mekân için hazırlanmış bir bağlantı denemesidir; toplu veya periyodik sorgu aracı değildir. Güncel kaynak kullanım koşulları izlenmelidir.
 
-## Planned Development Stages
+## Git iş akışı
 
-1. Research and project planning
-2. Investigating data sources and preparing the dataset
-3. Selecting suitable recommendation methods
-4. Developing the recommendation system
-5. Building the web interface
-6. Integrating the map and route planning features
-7. Testing and improving the application
-
-## Future Improvements
-
-- User accounts and personalized preferences
-- Saving favorite places
-- Collecting user feedback
-- Improving recommendations based on user interactions
-- Expanding the system to other cities
-
-## Project Purpose
-
-This project is being developed as a practical opportunity to improve my skills in Python, Data Science, Machine Learning, and Web Development.
+Yeni bir iş için `feat/data-analysis` gibi açıklayıcı bir feature branch açın. Commit başlıklarında Conventional Commits önekleri kullanın: `feat:`, `fix:`, `docs:`, `chore:`, `test:` veya `refactor:`.
