@@ -1,56 +1,124 @@
-# RotaGo
+# RotaGo – İstanbul Mekân Keşif ve Öneri Sistemi
 
-RotaGo, İstanbul'da yaşayan veya şehri ziyaret eden kişilerin ilgi alanlarına ve tercihlerine göre gezi noktaları keşfetmesine yardımcı olmayı amaçlayan bir projedir.
+## Proje Hakkında
 
-## Proje durumu
+RotaGo, kullanıcıların ilgi alanlarına, bütçelerine ve tercih ettikleri mekân türlerine göre İstanbul'da keşfedebilecekleri yerleri bulmalarını amaçlayan bir mekân keşif ve öneri sistemi projesidir.
 
-Proje şu anda veri analizi ve veri hazırlama aşamasındadır. Henüz web uygulaması, API, veritabanı bağlantısı, harita arayüzü veya öneri modeli uygulanmamıştır.
+Projenin temel amacı, kullanıcıların kişisel tercihlerine uygun mekânları filtreleyebilmelerini ve ilerleyen aşamalarda öneri sistemi aracılığıyla kendilerine uygun yeni yerler keşfedebilmelerini sağlamaktır.
 
-Mevcut yerel veri dosyaları 470 mekân ve İstanbul'un yedi ilçesini kapsamaktadır. Veri dosyaları kaynak/lisans koşulları ve değişikliklerin yanlışlıkla yayımlanmaması için Git'e eklenmez.
+## Projenin Amacı
 
-## Geliştirme ortamı
+- Kullanıcı tercihlerine göre mekânları filtrelemek.
+- İlgi alanlarına uygun mekân önerileri sunmak.
+- Ücret, konum ve mekân kategorisi gibi özellikleri değerlendirmek.
+- İstanbul'daki farklı ilçelerde bulunan mekânları tek bir veri setinde toplamak.
+- İlerleyen aşamalarda makine öğrenmesi tabanlı bir öneri sistemi geliştirmek.
 
-- Python 3.11 veya üzeri
+## Veri Seti
+
+Proje kapsamında İstanbul'un 7 ilçesini kapsayan özel bir mekân veri seti oluşturulmuştur.
+
+**Veri setinin mevcut durumu:**
+- Toplam mekân sayısı: 469
+- İlçe sayısı: 7
+- Ana kategori sayısı: 7
+
+**Kapsanan ilçeler:**
+- Beykoz
+- Beyoğlu
+- Beşiktaş
+- Fatih
+- Kadıköy
+- Sarıyer
+- Üsküdar
+
+### Ana Kategoriler
+
+1. Doğa ve Açık Hava
+2. Eğlence ve Etkinlikler
+3. Alışveriş
+4. Kültür ve Tarih
+5. Yeme ve İçme
+6. Manzara ve Keşif
+7. Sağlık ve Dinlenme
+
+### Veri Setindeki Temel Özellikler
+
+- Mekân adı ve ID
+- İlçe ve adres
+- Enlem ve boylam
+- Kategori ve alt kategori
+- Ücret düzeyi ve ücret kategorisi
+- İlgi alanları
+- Ulaşım seçenekleri
+- Ücretsiz giriş bilgisi
+- Rezervasyon durumu
+- Uygun ziyaret zamanı ve mevsim
+- Çalışma saatleri
+- Telefon ve kaynak bilgileri
+
+## Kullanılan Teknolojiler
+
+- Python
 - Pandas
+- NumPy
+- Scikit-learn
+- Jupyter Notebook
+- Matplotlib
+- Seaborn
 
-Windows'ta sanal ortam oluşturup bağımlılıkları kurmak için:
+## Gerçekleştirilen Çalışmalar
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+### 1. Veri Temizleme
+- Tekrarlanan mekân kayıtları tespit edilerek kaldırıldı.
+- Kullanılmayacak ve büyük oranda eksik olan sütunlar değerlendirildi.
+- Veri seti 470 kayıttan 469 kayda indirildi.
 
-Veri analizi betiği:
+### 2. Kategori Düzenleme
+- Ana kategoriler standartlaştırıldı.
+- Alt kategoriler düzenlendi.
+- Kategori isimlerindeki tutarsızlıklar giderildi.
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-python .\eksik_veri_analizi.py
-```
+### 3. Koordinat Verilerinin Zenginleştirilmesi
+- Türkiye kültürel miras veri seti incelendi.
+- İstanbul ve proje kapsamındaki ilçeler filtrelendi.
+- Mekân adı ve ilçe bilgileri üzerinden eşleştirme yapıldı.
+- 42 mekânın eksik koordinat bilgisi tamamlandı.
 
-Betiğin kullandığı CSV dosyaları `data/raw/` ve `data/processed/` altında yerel olarak bulunmalıdır. Betik analiz sonuçlarını terminale yazdırır; CSV dosyalarını güncellemez.
+### 4. Ücret Bilgilerinin Düzenlenmesi
+- Ücret bilgileri standartlaştırılarak `Ücret Kategorisi` sütunu oluşturuldu.
+- Ücret bilgisi eksik olan mekânları belirlemek için `Ücret Bilgisi Eksik` sütunu eklendi.
+- Eksik ücret bilgilerinin güvenilir kaynaklardan tamamlanması üzerine çalışmalar başlatıldı.
+- Farklı veri kaynakları incelendi ancak yeterli ve güvenilir eşleşme sağlamayan yöntemler ana veri setine aktarılmadı.
 
-## Klasör yapısı
+## Mevcut Proje Durumu
 
-```text
-data/
-  raw/          Değiştirilmemiş kaynak veri (yerel, Git dışında)
-  processed/    Analiz/temizleme için çalışma kopyaları (yerel, Git dışında)
-notebooks/      Keşifsel analiz not defterleri
-src/
-  domain/       İş alanı kavramları ve kuralları
-  application/  Uygulama senaryoları
-  infrastructure/ Dosya, veri kaynağı ve dış servis adaptörleri
-  api/          İleride eklenecek HTTP/API katmanı
-tests/          Otomatik testler
-```
+Proje şu anda veri temizleme, veri analizi ve veri zenginleştirme aşamasındadır.
 
-Boş klasörlerde henüz uygulama kodu bulunmaması bilinçli bir tercihtir; ihtiyaç doğdukça aşamalı olarak geliştirilecektir. Mevcut analiz betikleri şimdilik proje kökünde tutulmuştur.
+| İşlem | Durum |
+|---|---|
+| Veri setinin oluşturulması | Tamamlandı |
+| Tekrarlanan kayıtların temizlenmesi | Tamamlandı |
+| Ana kategorilerin düzenlenmesi | Tamamlandı |
+| Koordinatların kısmen tamamlanması | Devam ediyor |
+| Ücret bilgilerinin tamamlanması | Devam ediyor |
+| Eksik değerlerin değerlendirilmesi | Devam ediyor |
+| Kategorik değişkenlerin kodlanması | Planlanıyor |
+| Özellik mühendisliği | Planlanıyor |
+| Öneri modelinin geliştirilmesi | Planlanıyor |
+| Web arayüzünün geliştirilmesi | Planlanıyor |
 
-## Veri ve kaynak kullanımı
+## Gelecek Çalışmalar
 
-Veri dosyalarını GitHub'a göndermeyin. Kaynak, lisans ve son kontrol bilgilerini veriyle birlikte takip edin. OpenStreetMap verisi kullanılırsa atıf ve ODbL koşullarına uyulmalıdır: <https://www.openstreetmap.org/copyright>.
+1. Eksik ücret bilgilerinin güvenilir kaynaklardan tamamlanması.
+2. Eksik koordinat bilgilerinin araştırılması.
+3. Veri setinin son kontrollerinin yapılması.
+4. Kategorik değişkenlerin uygun yöntemlerle kodlanması.
+5. Kullanıcı tercihlerini temsil edecek özelliklerin oluşturulması.
+6. İçerik tabanlı öneri yaklaşımının geliştirilmesi.
+7. Öneri sonuçlarının değerlendirilmesi.
+8. Web arayüzü ve harita entegrasyonunun gerçekleştirilmesi.
 
-## Git iş akışı
+## Proje Geliştirme Süreci
 
-Yeni bir iş için `feat/data-analysis` gibi açıklayıcı bir feature branch açın. Commit başlıklarında Conventional Commits önekleri kullanın: `feat:`, `fix:`, `docs:`, `chore:`, `test:` veya `refactor:`.
+RotaGo, aşamalı olarak geliştirilen bir veri bilimi ve makine öğrenmesi projesidir. Öncelikli olarak veri setinin kalitesinin artırılması, ardından öneri sisteminin geliştirilmesi ve kullanıcıların erişebileceği bir arayüz oluşturulması hedeflenmektedir.
